@@ -53,13 +53,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen flex bg-[var(--bg-canvas)] text-[var(--text-primary)]">
       {/* Desktop Sidebar */}
       <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 border-r border-[var(--border-soft)] bg-[var(--bg-surface)] z-30">
-        <div className="flex items-center gap-3 px-5 py-5 border-b border-[var(--border-soft)]">
-          <div className="h-9 w-9 rounded-xl bg-terracotta-500 flex items-center justify-center text-white font-display font-bold text-lg shadow-sm">
-            Ñ
+        <div className="flex items-center gap-3 px-5 py-4 border-b border-[var(--border-soft)]">
+          <div className="h-11 w-14 rounded-xl bg-white p-1 flex items-center justify-center border border-[var(--border-soft)] shadow-xs shrink-0">
+            <img src="/logo.png" alt="Sireen Khemesh Logo" className="h-full w-full object-contain" />
           </div>
-          <div>
-            <div className="font-display font-bold text-base leading-tight">Español Vivo</div>
-            <div className="text-[11px] uppercase tracking-widest text-[var(--text-secondary)]">
+          <div className="min-w-0">
+            <div className="font-display font-bold text-base leading-tight truncate">Español Vivo</div>
+            <div className="text-[11px] uppercase tracking-widest text-[var(--text-secondary)] truncate">
               AI Fluency Studio
             </div>
           </div>
@@ -117,8 +117,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <aside className="relative w-72 max-w-[85vw] bg-[var(--bg-surface)] h-full flex flex-col shadow-xl z-10">
             <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--border-soft)]">
               <div className="flex items-center gap-2.5">
-                <div className="h-8 w-8 rounded-xl bg-terracotta-500 flex items-center justify-center text-white font-display font-bold">
-                  Ñ
+                <div className="h-9 w-12 rounded-xl bg-white p-1 flex items-center justify-center border border-[var(--border-soft)] shrink-0">
+                  <img src="/logo.png" alt="Sireen Khemesh Logo" className="h-full w-full object-contain" />
                 </div>
                 <span className="font-display font-bold">Español Vivo AI</span>
               </div>
