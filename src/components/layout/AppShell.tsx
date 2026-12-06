@@ -166,6 +166,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             >
               <Menu className="w-5 h-5" />
             </button>
+            <div className="lg:hidden h-8 w-10 rounded-lg bg-white p-0.5 flex items-center justify-center border border-[var(--border-soft)] shrink-0">
+              <img src="/logo.png" alt="Sireen Khemesh Logo" className="h-full w-full object-contain" />
+            </div>
             <h1 className="font-display text-lg sm:text-xl font-semibold tracking-tight">
               {NAV_ITEMS.find((n) => n.id === activeRoute)?.label}
             </h1>
@@ -195,6 +198,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <main className="flex-1 p-4 sm:p-8 max-w-7xl w-full mx-auto">
           {children}
         </main>
+
+        <footer className="border-t border-[var(--border-soft)] bg-[var(--bg-surface)]/70 py-5 px-4 sm:px-8 text-center text-xs text-[var(--text-secondary)]">
+          <div className="max-w-7xl mx-auto flex flex-col items-center gap-1">
+            <p className="font-medium text-[var(--text-primary)]">
+              Conceived &amp; Directed by Sireen Khemesh
+            </p>
+            <p>© All rights reserved</p>
+          </div>
+        </footer>
       </div>
     </div>
   );

@@ -60,13 +60,18 @@ export function HomePage() {
       <div className="grid lg:grid-cols-3 gap-5">
         <Card className="lg:col-span-2 bg-gradient-to-br from-navy-800 to-navy-900 text-ivory-50 border-none p-6 sm:p-7 flex flex-col justify-between">
           <div className="space-y-2">
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge className="bg-white/15 text-ivory-50">
-                Estimated CEFR: {metrics.estimatedLevel} (Internal Estimate)
-              </Badge>
-              <Badge className="bg-terracotta-500 text-white">
-                <Flame className="w-3.5 h-3.5" /> {metrics.streakDays} day streak
-              </Badge>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-2">
+                <Badge className="bg-white/15 text-ivory-50">
+                  Estimated CEFR: {metrics.estimatedLevel} (Internal Estimate)
+                </Badge>
+                <Badge className="bg-terracotta-500 text-white">
+                  <Flame className="w-3.5 h-3.5" /> {metrics.streakDays} day streak
+                </Badge>
+              </div>
+              <div className="h-12 w-16 rounded-xl bg-white p-1.5 flex items-center justify-center shadow-sm shrink-0">
+                <img src="/logo.png" alt="Sireen Khemesh Logo" className="h-full w-full object-contain" />
+              </div>
             </div>
             <h2 className="font-display text-2xl sm:text-3xl font-bold pt-1">
               ¡Hola, {profile.name}! Tu espacio de español vivo.
