@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-ivory-50: #FDFBF7;
+  --color-ivory-100: #FAF6F0;
+  --color-ivory-200: #F2EAE0;
+  --color-ivory-300: #E5D9C8;
+
+  --color-terracotta-500: #C85A32;
+  --color-terracotta-600: #B14B26;
+  --color-terracotta-100: #FAEBE5;
+
+  --color-navy-900: #131F38;
+  --color-navy-800: #1B2A4A;
+  --color-navy-700: #2A3D66;
+  --color-navy-100: #E8ECF4;
+
+  --color-olive-600: #4A5D41;
+  --color-olive-500: #5D7052;
+  --color-olive-100: #EBF0E8;
+
+  --color-ochre-500: #D49A3A;
+  --color-ochre-100: #FBF3E2;
+}
+
+@layer base {
+  :root {
+    --bg-canvas: #FAF6F0;
+    --bg-surface: #FFFFFF;
+    --bg-subtle: #F2EAE0;
+    --text-primary: #1B2A4A;
+    --text-secondary: #53607A;
+    --border-soft: #E5D9C8;
+    --accent-primary: #C85A32;
+    --accent-secondary: #5D7052;
+  }
+
+  .dark {
+    --bg-canvas: #101726;
+    --bg-surface: #182238;
+    --bg-subtle: #202D48;
+    --text-primary: #FAF6F0;
+    --text-secondary: #B4C0D6;
+    --border-soft: #2A3B5C;
+    --accent-primary: #E07046;
+    --accent-secondary: #7B946D;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 110, 95, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 110, 95, 0.45);
+}
