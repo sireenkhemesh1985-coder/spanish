@@ -42,5 +42,9 @@ An immersive, AI-powered Spanish learning web application built with React, Type
 
 ## Deployment
 - **Frontend + API**: Deploy the Node/Express server (`server/index.ts`) serving the built `dist/` bundle to Render, Railway, Fly.io, or Cloud Run.
+- **Streamlit Community Cloud**:
+  1. Push this repository to GitHub.
+  2. On [share.streamlit.io](https://share.streamlit.io/), select your repo and set **Main file path** to `streamlit_app.py`.
+  3. Optionally add `GEMINI_API_KEY` in **App settings → Secrets** (works in Offline Mode even without a key).
 - **Environment**: Set `GEMINI_API_KEY` as a server-side secret. Never expose it in `VITE_*` variables.
 - **Optional Supabase**: Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` if you want optional cloud sync.
