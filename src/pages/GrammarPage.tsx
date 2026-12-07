@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { CheckCircle2, XCircle, Volume2, BookOpen, Sparkles } from 'lucide-react';
 import { SEED_GRAMMAR_LESSONS } from '@/data/seedGrammar';
+import { GRAMMAR_CONJUGATIONS, PRONOUNS } from '@/data/grammarConjugations';
 import type { GrammarLesson, GrammarProgress } from '@/types';
 import { getDB, recordActivity } from '@/db/database';
 import { useApp } from '@/context/AppContext';
@@ -77,7 +78,7 @@ export function GrammarPage() {
   return (
     <div className="grid lg:grid-cols-12 gap-6">
       {/* Lesson Sidebar */}
-      <div className="lg:col-span-4 space-y-3">
+      <div className="lg:col-span-4 min-w-0 space-y-3">
         <div className="flex flex-wrap gap-1.5">
           {['ALL', 'A2', 'B1', 'B2', 'C1'].map((lvl) => (
             <button
@@ -121,7 +122,7 @@ export function GrammarPage() {
       </div>
 
       {/* Lesson Detail */}
-      <div className="lg:col-span-8 space-y-5">
+      <div className="lg:col-span-8 min-w-0 space-y-5">
         <Card className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
@@ -220,6 +221,75 @@ export function GrammarPage() {
             );
           })}
         </Card>
+
+        {/* Conjugation examples for each pronoun */}
+        {(GRAMMAR_CONJUGATIONS[lesson.id] || []).length > 0 && (
+          <Card className="space-y-5">
+            <h3 className="font-display text-lg font-semibold flex items-center gap-2">
+              <BookOpen className="w-4 h-4 text-terracotta-500" /> Example Verbs for Each Pronoun
+            </h3>
+            {(GRAMMAR_CONJUGATIONS[lesson.id] || []).map((group) => (
+              <div key={group.tense} className="space-y-2">
+                <div className="text-sm font-semibold text-terracotta-600 dark:text-terracotta-100">
+                  {group.tense}
+                </div>
+                {group.note && (
+                  <p className="text-xs text-[var(--text-secondary)]">{group.note}</p>
+                )}
+                <div className="overflow-x-auto rounded-xl border border-[var(--border-soft)]">
+                  <table className="w-full text-sm min-w-[640px]">
+                    <thead>
+                      <tr className="bg-[var(--bg-subtle)] text-left">
+                        <th className="p-2.5 text-xs uppercase tracking-wide text-[var(--text-secondary)]">Verb</th>
+                        {PRONOUNS.map((p) => (
+                          <th key={p.es} className="p-2.5 text-xs font-semibold">
+                            {p.es}
+                            {p.note && (
+                              <span className="block text-[10px] font-normal text-[var(--text-secondary)]">
+                                {p.note}
+                              </span>
+                            )}
+                          </th>
+                        ))}
+                        <th className="p-2.5 w-10" aria-label="Listen" />
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {group.verbs.map((v) => (
+                        <tr key={v.verb} className="border-t border-[var(--border-soft)] align-top">
+                          <td className="p-2.5">
+                            <div className="font-display font-bold">{v.verb}</div>
+                            <div className="text-[11px] text-[var(--text-secondary)]">{v.en}</div>
+                            {v.irregular && <Badge variant="ochre" className="mt-1">irregular</Badge>}
+                          </td>
+                          {v.forms.map((f, i) => (
+                            <td key={i} className="p-2.5 font-medium">{f}</td>
+                          ))}
+                          <td className="p-2.5">
+                            <button
+                              onClick={() =>
+                                speakSpanish(
+                                  v.forms
+                                    .map((f, i) => `${PRONOUNS[i].es.split(' / ')[0]} ${f}`)
+                                    .join('. '),
+                                  { dialect: profile?.targetDialect, rate: 0.85 }
+                                )
+                              }
+                              aria-label={`Listen to conjugation of ${v.verb}`}
+                              className="p-1.5 rounded-lg text-terracotta-500 hover:bg-[var(--bg-subtle)] cursor-pointer"
+                            >
+                              <Volume2 className="w-4 h-4" />
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            ))}
+          </Card>
+        )}
       </div>
     </div>
   );
