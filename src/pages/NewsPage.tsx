@@ -49,6 +49,33 @@ export function NewsPage() {
         setSelectedId(data.articles[0].id);
       }
     } catch {
+      // No backend reachable (e.g. static hosting): use built-in offline digest
+      const fallback: NewsArticle[] = [
+        {
+          id: 'news_static_1',
+          title: 'España impulsa nuevas rutas ferroviarias sostenibles entre ciudades medianas',
+          summary:
+            'El Ministerio de Transportes ha presentado un plan para modernizar las conexiones regionales de tren durante los próximos cinco años. El objetivo principal es reducir las emisiones del transporte interurbano y facilitar los desplazamientos diarios de miles de trabajadores y estudiantes.',
+          source: 'Español Vivo Curated Digest (Offline Cache)',
+          url: 'https://www.rtve.es/noticias/',
+          publishedAt: '',
+          isLive: false,
+          category: 'Sociedad',
+        },
+        {
+          id: 'news_static_2',
+          title: 'La ciencia en español gana presencia en revistas internacionales',
+          summary:
+            'Universidades de España, México, Colombia y Argentina colaboran en una iniciativa abierta para difundir estudios científicos en español. Los investigadores destacan que compartir el conocimiento en la lengua materna fortalece la divulgación pública.',
+          source: 'Español Vivo Curated Digest (Offline Cache)',
+          url: 'https://www.bbc.com/mundo',
+          publishedAt: '',
+          isLive: false,
+          category: 'Ciencia',
+        },
+      ];
+      setArticles(fallback);
+      setSelectedId((prev) => prev ?? fallback[0].id);
       setMode('offline');
     } finally {
       setLoading(false);

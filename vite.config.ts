@@ -5,6 +5,8 @@ import { VitePWA } from 'vite-plugin-pwa';
 import path from 'path';
 
 export default defineConfig({
+  // Relative base so the bundle also works when served from a sub-path (Streamlit static serving)
+  base: process.env.VITE_BASE || '/',
   plugins: [
     react(),
     tailwindcss(),

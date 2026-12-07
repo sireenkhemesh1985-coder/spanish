@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+﻿import React, { useMemo } from 'react';
 import {
   Flame,
   Volume2,
@@ -70,7 +70,7 @@ export function HomePage() {
                 </Badge>
               </div>
               <div className="h-12 w-16 rounded-xl bg-white p-1.5 flex items-center justify-center shadow-sm shrink-0">
-                <img src="/logo.png" alt="Sireen Khemesh Logo" className="h-full w-full object-contain" />
+                <img src={`${import.meta.env.BASE_URL}logo.png`} alt="Sireen Khemesh Logo" className="h-full w-full object-contain" />
               </div>
             </div>
             <h2 className="font-display text-2xl sm:text-3xl font-bold pt-1">

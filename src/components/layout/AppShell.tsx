@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import {
   Home,
   Sun,
@@ -55,7 +55,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 border-r border-[var(--border-soft)] bg-[var(--bg-surface)] z-30">
         <div className="flex items-center gap-3 px-5 py-4 border-b border-[var(--border-soft)]">
           <div className="h-11 w-14 rounded-xl bg-white p-1 flex items-center justify-center border border-[var(--border-soft)] shadow-xs shrink-0">
-            <img src="/logo.png" alt="Sireen Khemesh Logo" className="h-full w-full object-contain" />
+            <img src={`${import.meta.env.BASE_URL}logo.png`} alt="Sireen Khemesh Logo" className="h-full w-full object-contain" />
           </div>
           <div className="min-w-0">
             <div className="font-display font-bold text-base leading-tight truncate">Español Vivo</div>
@@ -118,7 +118,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--border-soft)]">
               <div className="flex items-center gap-2.5">
                 <div className="h-9 w-12 rounded-xl bg-white p-1 flex items-center justify-center border border-[var(--border-soft)] shrink-0">
-                  <img src="/logo.png" alt="Sireen Khemesh Logo" className="h-full w-full object-contain" />
+                  <img src={`${import.meta.env.BASE_URL}logo.png`} alt="Sireen Khemesh Logo" className="h-full w-full object-contain" />
                 </div>
                 <span className="font-display font-bold">Español Vivo AI</span>
               </div>
@@ -167,7 +167,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <Menu className="w-5 h-5" />
             </button>
             <div className="lg:hidden h-8 w-10 rounded-lg bg-white p-0.5 flex items-center justify-center border border-[var(--border-soft)] shrink-0">
-              <img src="/logo.png" alt="Sireen Khemesh Logo" className="h-full w-full object-contain" />
+              <img src={`${import.meta.env.BASE_URL}logo.png`} alt="Sireen Khemesh Logo" className="h-full w-full object-contain" />
             </div>
             <h1 className="font-display text-lg sm:text-xl font-semibold tracking-tight">
               {NAV_ITEMS.find((n) => n.id === activeRoute)?.label}
